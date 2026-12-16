@@ -1949,6 +1949,23 @@
       }
 
       // Modals
+      function openAddSubjectModal() {
+        const sel = document.getElementById("subFacultySelect");
+        const staffList = Array.isArray(state.staffUsers) && state.staffUsers.length
+          ? state.staffUsers
+          : [{ name: "Prof. Aditya Pal" }];
+        if (sel) {
+          sel.innerHTML = staffList
+            .map((u) => `<option value="${escapeHtml(u.name)}">${escapeHtml(u.name)}</option>`)
+            .join("");
+        }
+        const subNameEl = document.getElementById("subNameInput");
+        const subClassEl = document.getElementById("subClassInput");
+        if (subNameEl) subNameEl.value = "";
+        if (subClassEl && !subClassEl.value.trim()) subClassEl.value = "BCA 1st Year";
+        openModal("addSubjectModal");
+      }
+
       function openModal(modalId) {
         if (modalId === "addSubjectModal") {
           const sel = document.getElementById("subFacultySelect");
@@ -3943,6 +3960,7 @@
       window.logoutPortal = logoutPortal;
       window.syncNowAction = syncNowAction;
       window.openModal = openModal;
+      window.openAddSubjectModal = openAddSubjectModal;
       window.closeModal = closeModal;
       window.backdropCloseModal = backdropCloseModal;
       window.saveCloudConfigAndSync = saveCloudConfigAndSync;
