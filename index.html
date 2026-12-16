@@ -1748,15 +1748,16 @@
       }
     }
 
-    function getCloudDbUrl() {
-      try {
-        const saved = localStorage.getItem(CLOUD_URL_KEY) || "";
-        return saved.trim().replace(/\/+$/, "");
-      } catch (err) {
-        return "";
-      }
-    }
+const DEFAULT_FIREBASE_DB_URL = "https://attendease-portal-fe650-default-rtdb.asia-southeast1.firebasedatabase.app";
 
+function getCloudDbUrl() {
+  try {
+    const saved = (localStorage.getItem(CLOUD_URL_KEY) || "").trim().replace(/\/+$/, "");
+    return saved || DEFAULT_FIREBASE_DB_URL;
+  } catch (err) {
+    return DEFAULT_FIREBASE_DB_URL;
+  }
+}
     function buildCloudEndpoint(dbUrl) {
       const clean = String(dbUrl || "").trim().replace(/\/+$/, "");
       if (!clean) return "";
